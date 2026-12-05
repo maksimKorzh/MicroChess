@@ -4,6 +4,9 @@
     D - diagonals
     P - pawns
     K - knights
+    S - Game state type
+    T - Stack struct
+    _ - game stack
     o - o
     b - board
     s - side
@@ -13,6 +16,7 @@
     Y - user/best target square
     n - nodes
     I - infinity
+    a - CECP force flag
     E - engine function
     x - source square
     p - moving piece
@@ -36,15 +40,17 @@
 #define D -17,-15,17,15
 #define P 15,16,17
 #define K -33,-31,33,31,-18,-14,18,14
-typedef struct{int b[128],s,e,c;}State;
-typedef struct{State m[512];int c;}Stack;Stack stack;
+#define X() for(int n=0;n<120;n++)\
+printf("%c",n&8&&(n+=7)?10:".kpnbrq--KPNBRQ"[b[n]&15]);\
+printf("  nodes %d  side %d %d %d\n", n, s, e, c);
+typedef struct{int b[128],s,e,c;}S;
+typedef struct{S m[512];int c;}T;T _;
 int o[7][8]={{0},{O,D},{P},{K},{D},{O},{O,D}},
-b[128],s=8,e=-1,c=15,X,Y,Z=6,n=0,I=10000;
+b[128],s=8,e=-1,c=15,X,Y,Z=6,n=0,I=10000,a;
 
 int E(int depth, int ply, int alpha, int beta, int make){
  if(!depth)return 0;
- int bestScore = -I;
- int x,p,t,d,i,y,v,w,f,g,q,r,z,j;
+ int score, bestScore=-I,x,p,t,d,i,y,v,w,f,g,q,r,z,j;
  for(x=0;x<120;x++){
   p = b[x];
   if(!(p&s)||(x&0x88))continue;
@@ -68,8 +74,7 @@ int E(int depth, int ply, int alpha, int beta, int make){
     else if(t==1&&((x-y)==2||(y-x)==2))e=y+(y>x?-1:1);
     
     s=24-s;if(make&&x==X&&y==Y)return -1;
-    
-    int score = -E(depth-1,ply+1,-beta,-alpha,make);
+    score = -E(depth-1,ply+1,-beta,-alpha,make);
     s=24-s;
     
     if(score>alpha){
@@ -93,52 +98,40 @@ int E(int depth, int ply, int alpha, int beta, int make){
  }return alpha;
 }
 
-void print() {
-  for (int row = 0; row < 8; row++) {
-      for (int col = 0; col < 8; col++) {
-          int sq = row * 16 + col;
-          if (sq & 0x88) continue;
-          printf("%c ", ".kpnbrq--KPNBRQ"[b[sq]&15]);
-      } printf("\n");
-  } printf("\n\n"); printf("nodes %d  side %d %d %d\n", n, s, e, c);
-}
-
 int main() {
  signal(SIGINT, SIG_IGN);char i[32]="new";
  setbuf(stdout,0);setbuf(stdin,0);do{
-  char cm[32]={0};sscanf(i,"%31[^\n]",cm);
-  if(!strncmp(cm,"protover",8)){
+  char h[32]={0};sscanf(i,"%31[^\n]",h);
+  if(!strncmp(h,"protover",8)){
    printf("feature myname=\"MicroChess\" done=1\n");
-  }if(!strcmp(cm,"new")){
-   stack.c=0;
+  }if(!strcmp(h,"new")){
+   _.c=0;
    int i=8;while(i--){
     int w[]={13,11,12,14,9,12,11,13};
     b[i]=(b[i+112]=w[i])+8;b[i+16]=18;
     b[i+32]=0;b[i+48]=0;b[i+64]=0;
     b[i+80]=0;b[i+96]=10;
     }b[8]=7;b[12]=3;b[15]=11;
-    b[120]=13;b[124]=12;b[127]=14;print();
-  }if(cm[0]>='a'&&cm[0]<='z'&&cm[1]>='0'&&cm[1]<='9'){
-   X=(8-(cm[1]-'0'))*16+cm[0]-'a';
-   Y=(8-(cm[3]-'0'))*16+cm[2]-'a';
-   Z=(Z=cm[4]&0x5f)=='Q'?6:Z=='R'?5:Z=='B'?4:Z=='N'?3:0;
-
-
-   for(int i=0;i<128;i++)stack.m[stack.c].b[i]=b[i];
-   stack.m[stack.c].s=s;stack.m[stack.c].e=e;stack.m[stack.c].c=c;
-   stack.c++;
-   
-   printf("%d %d %d\n", X,Y,Z);
-   E(1,0,-I,I,1);print();
-   
-   
-   if(E(1,0,-I,I,0)==10000){printf("Illegal move: %s\n",cm);strcpy(cm, "undo");}
-   else {/*search and make move*/}
-  }if(!strcmp(cm,"undo")){
-   if(stack.c){stack.c--;
-   for(int i=0;i<128;i++)b[i]=stack.m[stack.c].b[i];
-   s=stack.m[stack.c].s;e=stack.m[stack.c].e;c=stack.m[stack.c].c;
-   }print();
-  }if(!strcmp(cm,"quit"))break;
+    b[120]=13;b[124]=12;b[127]=14;X();
+  }if(h[0]>='a'&&h[0]<='z'&&h[1]>='0'&&h[1]<='9'){
+   X=(8-(h[1]-'0'))*16+h[0]-'a';
+   Y=(8-(h[3]-'0'))*16+h[2]-'a';
+   Z=(Z=h[4]&0x5f)=='Q'?6:Z=='R'?5:Z=='B'?4:Z=='N'?3:0;
+   for(int i=0;i<128;i++)
+    _.m[_.c].b[i]=b[i];
+   _.m[_.c].s=s;_.m[_.c].e=e;
+   _.m[_.c].c=c;_.c++;
+   E(1,0,-I,I,1);X();
+   if(E(1,0,-I,I,0)==10000)strcpy(h,"undo");
+   else if(!a){/*search and make move*/}
+  }if(!strcmp(h,"undo")){
+   if(_.c){_.c--;
+   for(int i=0;i<128;i++)b[i]=_.m[_.c].b[i];
+   s=_.m[_.c].s;e=_.m[_.c].e;c=_.m[_.c].c;
+   }X();
+  }if(!strcmp(h,"a"))a=1;
+  if(!strcmp(h,"white")){a=0;s=8;}
+  if(!strcmp(h,"black")){a=0;s=16;}
+  if(!strcmp(h,"quit"))break;
  }while(fgets(i,32,stdin)!=0);return 0;
 }
