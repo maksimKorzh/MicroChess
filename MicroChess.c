@@ -29,45 +29,16 @@
 */
 
 #include <stdio.h>
-
-#define KIWIPETE
-
+#include <string.h>
+#include <signal.h>
 #define O -16,-1,16,1
 #define D -17,-15,17,15
 #define P 15,16,17
 #define K -33,-31,33,31,-18,-14,18,14
+int o[7][8]={{0},{O,D},{P},{K},{D},{O},{O,D}},
+b[128],s=8,e=-1,c=15,X,Y,Z=6,n=0;
 
-int o[7][8]={{0},{O,D},{P},{K},{D},{O},{O,D}};
-
-#ifdef KIWIPETE
-// DEBUG r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 
-int b[128] = {
-    21,  0,  0,  0, 17,  0,  0, 21,    7, 15, 15, 15,  3, 15, 15, 11,
-    18,  0, 18, 18, 22, 18, 20,  0,   15, 15, 15, 15, 15, 15, 15, 15,
-    20, 19,  0,  0, 18, 19, 18,  0,   15, 15, 15, 15, 15, 15, 15, 15,
-     0,  0,  0, 10, 11,  0,  0,  0,   15, 15, 15, 15, 15, 15, 15, 15,
-     0, 18,  0,  0, 10,  0,  0,  0,   15, 15, 15, 15, 15, 15, 15, 15,
-     0,  0, 11,  0,  0, 14,  0, 18,   15, 15, 15, 15, 15, 15, 15, 15,
-    10, 10, 10, 12, 12, 10, 10, 10,   15, 15, 15, 15, 15, 15, 15, 15,
-    13,  0,  0,  0,  9,  0,  0, 13,   13, 15, 15, 15, 12, 15, 15, 14
-};
-#else
-int b[128];
-#endif
-
-int s=8,e=-1,c=15,X,Y,n=0;
-
-typedef struct {
-  int x,y,z;
-} Move;
-
-typedef struct {
-  Move moves[256];
-  int count;
-} MList;
-
-int E(MList *mList,int X,int Y,int Z){
- if(mList)mList->count=0;
+int E(){
  int x,p,t,d,i,y,v,w,f,g,q,r,z,j;
  for(x=0;x<120;x++){
   p = b[x];
@@ -88,12 +59,6 @@ int E(MList *mList,int X,int Y,int Z){
      b[r]=b[q];b[q]=0;
     }z=t==2&&(y>>4)==(s==8?0:7);
     if(z)b[y]=(Z>0?Z:6)|s;
-    
-    if(mList){
-     if(z)for(j=6;j>2;j--)mList->moves[mList->count++]=(Move){x,y,j};
-     else mList->moves[mList->count++]=(Move){x,y,0};
-    }
-    
     if(t==2&&(x>>4)==(s==8?6:1)&&(y>>4)==((x>>4)^2))e=y^16;
     else if(t==1&&((x-y)==2||(y-x)==2))e=y+(y>x?-1:1);
     
@@ -121,40 +86,29 @@ void print() {
           if (sq & 0x88) continue;
           printf("%c ", ".kpnbrq--KPNBRQ"[b[sq]&15]);
       } printf("\n");
-  } printf("\nn %d\n", n);
-}
-
-void perft(int deth) {
-    if (!deth) { n++; return; }
-    MList mList; E(&mList, -1, -1, -1);
-    for (int i = 0; i < mList.count; i++) {
-        int oldBoard[128]; int oldSide = s, g = e, f = c;
-        for (int sq = 0; sq < 128; sq++) oldBoard[sq] = b[sq];
-        Move move = mList.moves[i]; E(0, move.x, move.y, move.z);
-        //print(); getchar();
-        if (!E(0, -1, -1, -1)) {
-            for (int sq = 0; sq < 128; sq++) b[sq] = oldBoard[sq];
-            s = oldSide, e = g, c = f;
-            continue;
-        } perft(deth - 1);
-        for (int sq = 0; sq < 128; sq++) b[sq] = oldBoard[sq];
-        s = oldSide, e = g, c = f;
-        //print(); getchar();
-    }
+  } printf("\nn %d\n", n); printf("side %d %d %d\n", s, e, c);
 }
 
 int main() {
-    #ifndef KIWIPETE
-    int i = 8; while (i--) {
-        int white[] = {13, 11, 12, 14, 9, 12, 11, 13};
-        b[i] = (b[i+112] = white[i])+8;
-        b[i+16] = 18; b[i+32] = 0; b[i+48] = 0; b[i+64] = 0;
-        b[i+80] = 0; b[i+96] = 10;
-    } b[8] = 7; b[12] = 3; b[15] = 11;
-    b[120] = 13; b[124] = 12; b[127] = 14;
-    #endif
-
-    perft(4);
-    print();  
-    return 0;
+ signal(SIGINT, SIG_IGN);char i[32]="new";
+ setbuf(stdout,0);setbuf(stdin,0);do{
+  char c[32]={0};sscanf(i,"%31[^\n]",c);
+  if(!strncmp(c,"protover",8)){
+   printf("feature myname=\"MicroChess\" done=1\n");
+  }if(!strcmp(c,"new")){
+   int i=8;while(i--){
+    int w[]={13,11,12,14,9,12,11,13};
+    b[i]=(b[i+112]=w[i])+8;b[i+16]=18;
+    b[i+32]=0;b[i+48]=0;b[i+64]=0;
+    b[i+80]=0;b[i+96]=10;
+    }b[8]=7;b[12]=3;b[15]=11;
+    b[120]=13;b[124]=12;b[127]=14;
+  }if(c[0]>='a'&&c[0]<='z'&&c[1]>='0'&&c[1]<='9'){
+   X=(8-(c[1]-'0'))*16+c[0]-'a';
+   Y=(8-(c[3]-'0'))*16+c[2]-'a';
+   Z=(Z=c[4]&0x5f)=='Q'?6:Z=='R'?5:Z=='B'?4:Z=='N'?3:0;
+   printf("%d %d %d\n", X,Y,Z);
+   printf("legal %d\n", E());print();
+  }if(!strcmp(c,"quit"))break;
+ }while(fgets(i,32,stdin)!=0);return 0;
 }
