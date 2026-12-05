@@ -18,6 +18,11 @@
     I - infinity
     a - CECP force flag
     E - engine function
+    l - depth
+    m - ply
+    A - alpha
+    B - beta
+    M - make move flag
     x - source square
     p - moving piece
     t - piece type
@@ -30,6 +35,9 @@
     g - old en passsant square
     q - rook source square
     r - rook target square
+    j - score
+    k - best score
+    h - user command
 
 */
 
@@ -48,9 +56,9 @@ typedef struct{S m[512];int c;}T;T _;
 int o[7][8]={{0},{O,D},{P},{K},{D},{O},{O,D}},
 b[128],s=8,e=-1,c=15,X,Y,Z=6,n=0,I=10000,a;
 
-int E(int depth, int ply, int alpha, int beta, int make){
- if(!depth)return 0;
- int score, bestScore=-I,x,p,t,d,i,y,v,w,f,g,q,r,z,j;
+int E(int l,int m,int A,int B,int M){
+ if(!l)return 0;
+ int j,k=-I,x,p,t,d,i,y,v,w,f,g,q,r,z;
  for(x=0;x<120;x++){
   p = b[x];
   if(!(p&s)||(x&0x88))continue;
@@ -60,9 +68,9 @@ int E(int depth, int ply, int alpha, int beta, int make){
    while(!(y&0x88)){
     v=y;if(t==2&&y==e)v^=16;
     w=b[v];if(w&s)break;
-    if(e>0&&b[e]&&((y-e)<2)&&((e-y)<2))return I-ply;
+    if(e>0&&b[e]&&((y-e)<2)&&((e-y)<2))return I-m;
     if(t==2&&!(d&7)!=!w)break;
-    if((w&7)==1)return I-ply;
+    if((w&7)==1)return I-m;
     f=c;g=e;e=-1;c&=b[x+8];c&=b[y+8];
     b[v]=0;b[x]=0;b[y]=p;q=-1;
     if(t==1&&((x-y)==2||(y-x)==2)){
@@ -73,14 +81,14 @@ int E(int depth, int ply, int alpha, int beta, int make){
     if(t==2&&(x>>4)==(s==8?6:1)&&(y>>4)==((x>>4)^2))e=y^16;
     else if(t==1&&((x-y)==2||(y-x)==2))e=y+(y>x?-1:1);
     
-    s=24-s;if(make&&x==X&&y==Y)return -1;
-    score = -E(depth-1,ply+1,-beta,-alpha,make);
+    s=24-s;if(M&&x==X&&y==Y)return -1;
+    j=-E(l-1,m+1,-B,-A,M);
     s=24-s;
     
-    if(score>alpha){
-      if(score>=beta)return beta;
-      alpha=score;
-      bestScore=alpha;
+    if(j>A){
+      if(j>=B)return B;
+      A=j;
+      k=A;
     }
     
     c=f;e=g;b[y]=0;b[x]=p;b[v]=w;
@@ -95,7 +103,7 @@ int E(int depth, int ply, int alpha, int beta, int make){
     y += d;
    }
   }
- }return alpha;
+ }return A;
 }
 
 int main() {
@@ -123,7 +131,7 @@ int main() {
    _.m[_.c].c=c;_.c++;
    E(1,0,-I,I,1);X();
    if(E(1,0,-I,I,0)==10000)strcpy(h,"undo");
-   else if(!a){/*search and make move*/}
+   else if(!a){/*search and M move*/}
   }if(!strcmp(h,"undo")){
    if(_.c){_.c--;
    for(int i=0;i<128;i++)b[i]=_.m[_.c].b[i];
