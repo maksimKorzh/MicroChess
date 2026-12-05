@@ -12,8 +12,10 @@
     s - side
     e - en passant
     c - castling rights
-    X - user/best source square
-    Y - user/best target square
+    X - user source square
+    Y - user target square
+    V - best source square
+    W - best target square
     n - nodes
     I - infinity
     a - CECP force flag
@@ -54,17 +56,18 @@ printf("  nodes %d  side %d %d %d\n", n, s, e, c);
 typedef struct{int b[128],s,e,c;}S;
 typedef struct{S m[512];int c;}T;T _;
 int o[7][8]={{0},{O,D},{P},{K},{D},{O},{O,D}},
-b[128],s=8,e=-1,c=15,X,Y,Z=6,n=0,I=10000,a;
+b[128],s=8,e=-1,c=15,X,Y,V,W,Z=6,n=0,I=10000,a;
 
 int E(int l,int m,int A,int B,int M){
  if(!l)return 0;
  int j,k=-I,x,p,t,d,i,y,v,w,f,g,q,r,z;
- for(x=0;x<120;x++){
+ n++;for(x=0;x<120;x++){
   p = b[x];
   if(!(p&s)||(x&0x88))continue;
   t=p&7;for(i=0;i<8;i++){
    d=o[t][i];if(!d)break;
-   if(p==10)d*=-1;y=x+d;
+   if(p==10)d*=-1;
+   y=x+d;
    while(!(y&0x88)){
     v=y;if(t==2&&y==e)v^=16;
     w=b[v];if(w&s)break;
@@ -80,19 +83,23 @@ int E(int l,int m,int A,int B,int M){
     if(z)b[y]=(Z>0?Z:6)|s;
     if(t==2&&(x>>4)==(s==8?6:1)&&(y>>4)==((x>>4)^2))e=y^16;
     else if(t==1&&((x-y)==2||(y-x)==2))e=y+(y>x?-1:1);
-    
-    s=24-s;if(M&&x==X&&y==Y)return -1;
+    s=24-s;if(M&&x==X&&y==Y){return -1;}   //X();getchar();
     j=-E(l-1,m+1,-B,-A,M);
     s=24-s;
     
-    if(j>A){
-      if(j>=B)return B;
-      A=j;
-      k=A;
-    }
+    
     
     c=f;e=g;b[y]=0;b[x]=p;b[v]=w;
-    if(q>=0){b[q]=b[r];b[r]=0;}
+    if(q>=0){b[q]=b[r];b[r]=0;}          //X();getchar();
+    
+    
+    if(j>A){
+      if(j>=B)return B;
+      A=j;k=A;
+      if(!m){V=x;W=y;}
+    }
+    
+    
     if(t==2&&((x>>4)!=(s==8?6:1)||(y>>4)!=((x>>4)^3)))break;
     else if(t==1){
      if((d!=1&&d!=-1)||x!=(s==8?116:4)||((x-y)>1||(y-x)>1)||
@@ -100,10 +107,12 @@ int E(int l,int m,int A,int B,int M){
          !(c&((d<0?2:1)<<(s==8?0:2))))break;
     }if(w&(24-s))break;
     if(!(t&4)&&t!=2&&t!=1)break;
-    y += d;
+    y+=d;
    }
   }
- }return A;
+ }
+ if(k==-I)return 0;
+ return A;
 }
 
 int main() {
@@ -129,15 +138,21 @@ int main() {
     _.m[_.c].b[i]=b[i];
    _.m[_.c].s=s;_.m[_.c].e=e;
    _.m[_.c].c=c;_.c++;
-   E(1,0,-I,I,1);X();
+   E(1,0,0,0,1);X();
    if(E(1,0,-I,I,0)==10000)strcpy(h,"undo");
-   else if(!a){/*search and M move*/}
+   else if(!a){
+    V=-1;W=-1;E(6,0,-I,I,0);
+    if(V!=-1){
+     X=V;Y=W;E(1,0,0,0,1);X();
+     printf("move %d %d\n",V,W);
+    }
+   }
   }if(!strcmp(h,"undo")){
    if(_.c){_.c--;
    for(int i=0;i<128;i++)b[i]=_.m[_.c].b[i];
    s=_.m[_.c].s;e=_.m[_.c].e;c=_.m[_.c].c;
    }X();
-  }if(!strcmp(h,"a"))a=1;
+  }if(!strcmp(h,"force"))a=1;
   if(!strcmp(h,"white")){a=0;s=8;}
   if(!strcmp(h,"black")){a=0;s=16;}
   if(!strcmp(h,"quit"))break;
