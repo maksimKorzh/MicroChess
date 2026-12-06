@@ -38,7 +38,7 @@
     q - rook source square
     r - rook target square
     j - score
-    k - best score
+    k -
     h - user command
 
 */
@@ -46,6 +46,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <signal.h>
+
 #define O -16,-1,16,1
 #define D -17,-15,17,15
 #define P 15,16,17
@@ -58,9 +59,25 @@ typedef struct{S m[512];int c;}T;T _;
 int o[7][8]={{0},{O,D},{P},{K},{D},{O},{O,D}},
 b[128],s=8,e=-1,c=15,X,Y,V,W,Z=6,n=0,I=10000,a;
 
+int PVAL[]={0,0,-100,-300,-350,-500,-900,0,0,0,100,300,350,500,900};
+
+int eval() {
+  int score = 0;
+  for (int square = 0; square < 128; square++) {
+    if ((square & 0x88) == 0) {
+      int piece = b[square];
+      if (piece) {
+        score += PVAL[piece & 15];
+        if((piece==10)&&(square==67||square==68))score+=20;
+        if((piece==18)&&(square==51||square==52))score-=20;
+      }
+    }
+  }return (s==8) ? score: -score;
+}
+
 int E(int l,int m,int A,int B,int M){
- if(!l)return 0;
- int j,k=-I,x,p,t,d,i,y,v,w,f,g,q,r,z;
+ if(!l){return eval();}
+ int j=0,x,p,t,d,i,y,v,w,f,g,q,r,z;
  n++;for(x=0;x<120;x++){
   p = b[x];
   if(!(p&s)||(x&0x88))continue;
@@ -83,8 +100,10 @@ int E(int l,int m,int A,int B,int M){
     if(z)b[y]=(Z>0?Z:6)|s;
     if(t==2&&(x>>4)==(s==8?6:1)&&(y>>4)==((x>>4)^2))e=y^16;
     else if(t==1&&((x-y)==2||(y-x)==2))e=y+(y>x?-1:1);
-    s=24-s;if(M&&x==X&&y==Y){return -1;}   //X();getchar();
-    j=-E(l-1,m+1,-B,-A,M);
+    s=24-s;
+    
+    if(M&&x==X&&y==Y){return -1;}   //X();getchar();
+    if(!M)j=-E(l-1,m+1,-B,-A,M);
     s=24-s;
     
     
@@ -95,7 +114,7 @@ int E(int l,int m,int A,int B,int M){
     
     if(j>A){
       if(j>=B)return B;
-      A=j;k=A;
+      A=j;
       if(!m){V=x;W=y;}
     }
     
@@ -111,7 +130,7 @@ int E(int l,int m,int A,int B,int M){
    }
   }
  }
- if(k==-I)return 0;
+
  return A;
 }
 
@@ -123,6 +142,7 @@ int main() {
    printf("feature myname=\"MicroChess\" done=1\n");
   }if(!strcmp(h,"new")){
    _.c=0;
+   for(int i=0;i<128;i++)b[i]=15;
    int i=8;while(i--){
     int w[]={13,11,12,14,9,12,11,13};
     b[i]=(b[i+112]=w[i])+8;b[i+16]=18;
@@ -130,21 +150,22 @@ int main() {
     b[i+80]=0;b[i+96]=10;
     }b[8]=7;b[12]=3;b[15]=11;
     b[120]=13;b[124]=12;b[127]=14;X();
+  }if(!strcmp(h,"go")){
+   a=0;strcpy(h,"i0");
   }if(h[0]>='a'&&h[0]<='z'&&h[1]>='0'&&h[1]<='9'){
    X=(8-(h[1]-'0'))*16+h[0]-'a';
    Y=(8-(h[3]-'0'))*16+h[2]-'a';
    Z=(Z=h[4]&0x5f)=='Q'?6:Z=='R'?5:Z=='B'?4:Z=='N'?3:0;
-   for(int i=0;i<128;i++)
-    _.m[_.c].b[i]=b[i];
+   for(int i=0;i<128;i++)_.m[_.c].b[i]=b[i];
    _.m[_.c].s=s;_.m[_.c].e=e;
    _.m[_.c].c=c;_.c++;
    E(1,0,0,0,1);X();
    if(E(1,0,-I,I,0)==10000)strcpy(h,"undo");
    else if(!a){
-    V=-1;W=-1;E(6,0,-I,I,0);
+    V=-1;W=-1;int eval = E(5,0,-I,I,0); printf("score %d\n", eval);
     if(V!=-1){
      X=V;Y=W;E(1,0,0,0,1);X();
-     printf("move %d %d\n",V,W);
+     printf("move %c%c%c%c\n",(X&7)+'a',8-(X>>4)+'0',(Y&7)+'a',8-(Y>>4)+'0');
     }
    }
   }if(!strcmp(h,"undo")){
