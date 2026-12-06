@@ -114,14 +114,15 @@ int E(int l,int m,int A,int B,int M){
   if(!strncmp(h,"protover",8)){
   printf("feature done=1\n");
   }if(!strcmp(h,"new")){
-   _.c=0;for(int i=0;i<128;i++)b[i]=15;
-   int i=8;while(i--){
-    int w[]={13,11,12,14,9,12,11,13};
-    b[i]=(b[i+112]=w[i])+8;b[i+16]=18;
-    b[i+32]=0;b[i+48]=0;b[i+64]=0;
-    b[i+80]=0;b[i+96]=10;
-    }b[8]=7;b[12]=3;b[15]=11;
-    b[120]=13;b[124]=12;b[127]=14;X();
+  _.c=0;a=0;s=8;e=-1;c=15;
+  for(int i=0;i<128;i++)b[i]=15;
+  int i=8;while(i--){
+   int w[]={13,11,12,14,9,12,11,13};
+   b[i]=(b[i+112]=w[i])+8;b[i+16]=18;
+   b[i+32]=0;b[i+48]=0;b[i+64]=0;
+   b[i+80]=0;b[i+96]=10;
+  }b[8]=7;b[12]=3;b[15]=11;
+  b[120]=13;b[124]=12;b[127]=14;X();
   }if(!strcmp(h,"go")){a=0;strcpy(h,"i0");}
   if(h[0]>='a'&&h[0]<='z'&&h[1]>='0'&&h[1]<='9'){
    X=(8-(h[1]-'0'))*16+h[0]-'a';
@@ -133,7 +134,7 @@ int E(int l,int m,int A,int B,int M){
    _.m[_.c].c=c;_.c++;E(1,0,0,0,1);X();
    if(E(1,0,-I,I,0)==10000)strcpy(h,"undo");
    else if(!a){V=-1;W=-1;n=0;
-    int t=clock(),d=7,s=E(d,0,-I,I,0);// d is SEARCH DEPTH
+    int t=clock(),d=7,s=E(d,0,-I,I,0);
     if(V!=-1){X=V;Y=W;E(1,0,0,0,1);X();
      char m[6];sprintf(m,"%c%c%c%c\n",
      (X&7)+'a',8-(X>>4)+'0',
