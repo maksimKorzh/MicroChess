@@ -1,48 +1,4 @@
-/*
 
-    O - orthogonals
-    D - diagonals
-    P - pawns
-    K - knights
-    S - Game state type
-    T - Stack struct
-    _ - game stack
-    o - o
-    b - board
-    s - side
-    e - en passant
-    c - castling rights
-    X - user source square
-    Y - user target square
-    V - best source square
-    W - best target square
-    n - nodes
-    I - infinity
-    a - CECP force flag
-    C - material weights
-    E - engine function
-    l - depth
-    m - ply
-    A - alpha
-    B - beta
-    M - make move flag
-    x - source square
-    p - moving piece
-    t - piece type
-    d - move offset direction
-    i - direction counter
-    y - target square
-    v - captured square
-    w - captured piece
-    f - old castling rights
-    g - old en passsant square
-    q - rook source square
-    r - rook target square
-    j - score
-    k -
-    h - user command
-
-*/
 
 #include <stdio.h>
 #include <string.h>
