@@ -52,9 +52,8 @@
 #define D -17,-15,17,15
 #define P 15,16,17
 #define K -33,-31,33,31,-18,-14,18,14
-#define X() for(int n=0;n<120;n++)\
-printf("%c",n&8&&(n+=7)?10:".kpnbrq--KPNBRQ"[b[n]&15]);\
-printf("  nodes %d  side %d %d %d \n", n, s, e, c);
+#define X() for(int n=0;n<120;n++)printf("%c",n&8&&(n+=7)?\
+10:".kpnbrq--KPNBRQ"[b[n]&15]);printf("\n");
 typedef struct{int b[128],s,e,c;}S;
 typedef struct{S m[512];int c;}T;T _;
 int o[7][8]={{0},{O,D},{P},{K},{D},{O},{O,D}},
@@ -93,7 +92,7 @@ int E(int l,int m,int A,int B,int M){
     else if(t==1&&((x-y)==2||(y-x)==2))
      e=y+(y>x?-1:1);
     s=24-s;if(M&&x==X&&y==Y){return -1;}
-    if(!M){ if(l>5&&!w)l--; j=-E(l-1,m+1,-B,-A,M);}
+    if(!M){if(l>5&&!w)l--;j=-E(l-1,m+1,-B,-A,M);}
     s=24-s;c=f;e=g;b[y]=0;b[x]=p;b[v]=w;
     if(q>=0){b[q]=b[r];b[r]=0;}
     if(j>A){if(j>=B)return B;A=j;
@@ -134,7 +133,7 @@ int E(int l,int m,int A,int B,int M){
    _.m[_.c].c=c;_.c++;E(1,0,0,0,1);X();
    if(E(1,0,-I,I,0)==10000)strcpy(h,"undo");
    else if(!a){V=-1;W=-1;n=0;
-    int t=clock(),d=10,s=E(d,0,-I,I,0);// SEARCH DEPTH
+    int t=clock(),d=7,s=E(d,0,-I,I,0);// d is SEARCH DEPTH
     if(V!=-1){X=V;Y=W;E(1,0,0,0,1);X();
      char m[6];sprintf(m,"%c%c%c%c\n",
      (X&7)+'a',8-(X>>4)+'0',
