@@ -2,6 +2,7 @@
 Minimalist CECP compatible chess engine
 
 # Features
+ - 3198 characters source code
  - Full FIDE rules including under promotions
  - Basic Xboard/Winboard support
 
@@ -14,7 +15,7 @@ it should be about equal in strength, see games in PGN file
  - No 3-fold, 50 move rule draw detection
 
 # How to compile it?
-gcc -Wall -O3 -fexpensive-optimizations MicroChess.c -o MicroChess && ./MicroChess
+gcc -O3 -fexpensive-optimizations MicroChess.c -o MicroChess
 
 # Variable names
     O - orthogonals
