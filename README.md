@@ -7,7 +7,7 @@ Minimalist CECP compatible chess engine
 
 # How strong is it?
 Since it draws against Oscar Toledo's Nanochess(1018 Elo) with both colors
-it should be about equal in strength
+it should be about equal in strength, see games in PGN file
 
 # Limitations
  - No time control, fixed depth search
