@@ -12,7 +12,7 @@ it should be about equal in strength, see games in PGN file
 
 # Limitations
  - No time control, fixed depth search
- - No 3-fold, 50 move rule draw detection
+ - No 3-fold draw, 50 move rule, stalemate detection
 
 # How to compile it?
 gcc -O3 -fexpensive-optimizations MicroChess.c -o MicroChess
