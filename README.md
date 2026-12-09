@@ -2,7 +2,7 @@
 Minimalist CECP compatible chess engine
 
 # Features
- - 2821 characters source code
+ - 2813 characters source code
  - Full FIDE rules including under promotions
  - Basic Xboard/Winboard support
 
@@ -34,6 +34,10 @@ gcc -O3 -fexpensive-optimizations MicroChess.c -o MicroChess
     Y - user target square
     V - best source square
     W - best target square
+    F - material balance
+    H - captured piece score
+    J - positional score
+    L - center bonus
     n - nodes
     I - infinity
     a - CECP force flag
@@ -44,6 +48,7 @@ gcc -O3 -fexpensive-optimizations MicroChess.c -o MicroChess
     A - alpha
     B - beta
     M - make move flag
+    G - evaluation score
     x - source square
     p - moving piece
     t - piece type
@@ -53,7 +58,7 @@ gcc -O3 -fexpensive-optimizations MicroChess.c -o MicroChess
     v - captured square
     w - captured piece
     f - old castling rights
-    g - old en passsant square
+    g - old en passant square
     q - rook source square
     r - rook target square
     j - score
