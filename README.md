@@ -2,13 +2,9 @@
 Minimalist CECP compatible chess engine
 
 # Features
- - 2813 characters source code
+ - 2571 characters source code
  - Full FIDE rules including under promotions
- - Basic Xboard/Winboard support
-
-# How strong is it?
-Since it draws against Oscar Toledo's Nanochess(1018 Elo) with both colors
-it should be about equal in strength, see games in PGN file
+ - Minimal Xboard/Winboard support
 
 # Limitations
  - No time control, fixed depth search
