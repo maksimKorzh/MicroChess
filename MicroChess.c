@@ -30,10 +30,10 @@ sscanf(i,"%31[^\n]",h);if(!strncmp(h,"protover",8)){printf("feature done=1\n");}
 if(!strcmp(h,"new")){a=0;s=8;e=-1;c=15;for(int i=0;i<128;i++)b[i]=15;int i=8;
 while(i--){int w[]={13,11,12,14,9,12,11,13};b[i]=(b[i+112]=w[i])+8;b[i+16]=18;
 b[i+32]=0;b[i+48]=0;b[i+64]=0;b[i+80]=0;b[i+96]=10;}b[8]=7;b[12]=3;b[15]=11;
-b[120]=13;b[124]=12;b[127]=14;}if(!strcmp(h,"go")){a=0;strcpy(h,"i0");}
-if(h[0]>='a'&&h[0]<='z'&&h[1]>='0'&&h[1]<='9'){X=(8-(h[1]-'0'))*16+h[0]-'a';
-Y=(8-(h[3]-'0'))*16+h[2]-'a';Z=(Z=h[4]&0x5f)=='Q'?6:Z=='R'?5:Z=='B'?4:Z=='N'?
-3:0;E(1,0,0,0,1,F);if(!a){V=-1;W=-1;n=0;int d=6,s=E(d,0,-I,I,0,F);if(V!=-1){
-X=V;Y=W;E(1,0,0,0,1,F);printf("move %c%c%c%c\n",(X&7)+'a',8-(X>>4)+'0',(Y&7)+
-'a',8-(Y>>4)+'0');}}}if(!strcmp(h,"force"))a=1;if(!strcmp(h,"quit"))break;}
-while(fgets(i,32,stdin)!=0);return 0;}
+b[120]=13;b[124]=12;b[127]=14;}if(!strcmp(h,"go")&&(h[1]='9',a=0)||h[0]>='a'&&
+h[0]<='z'&&h[1]>='0'&&h[1]<='9'){X=(8-(h[1]-'0'))*16+h[0]-'a';Y=(8-(h[3]-'0'))*
+16+h[2]-'a';Z=(Z=h[4]&0x5f)=='Q'?6:Z=='R'?5:Z=='B'?4:Z=='N'?3:0;E(1,0,0,0,1,F);
+if(!a){V=-1;W=-1;n=0;int d=6,s=E(d,0,-I,I,0,F);if(V!=-1){X=V;Y=W;E(1,0,0,0,1,F);
+printf("move %c%c%c%c\n",(X&7)+'a',8-(X>>4)+'0',(Y&7)+'a',8-(Y>>4)+'0');}}}
+if(!strcmp(h,"force"))a=1;if(!strcmp(h,"quit"))break;}while(fgets(i,32,stdin)!=0);
+return 0;}
