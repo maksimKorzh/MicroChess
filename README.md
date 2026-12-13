@@ -2,7 +2,7 @@
 Minimalist CECP, v1 compatible chess engine
 
 # Features
- - 2187 characters source code
+ - 2166 characters source code
  - Full FIDE rules including under promotions
  - Minimal Xboard/Winboard support
 
@@ -30,8 +30,6 @@ gcc -O3 -fexpensive-optimizations MicroChess.c -o MicroChess
     F - material balance
     H - captured piece score
     J - positional score
-    L - center bonus
-    n - nodes
     I - infinity
     C - material weights
     E - engine function
