@@ -4,23 +4,22 @@
 #define D -17,-15,17,15
 #define P 15,16,17
 #define K -33,-31,33,31,-18,-14,18,14
-#define L(j,i) (28.25-((i&7)-3.5)*((i&7)-3.5)-((i>>4)-3.5)*((i>>4)-3.5))
 int o[7][8]={{0},{O,D},{P},{K},{D},{O},{O,D}},b[128],s=8,e=-1,c=15,X,Y,V,W,F,Z=6
 ,n=0,I=10000,C[]={0,0,100,300,350,500,900};int E(int l,int m,int A,int B,int M,
-int G){if(!l)return G;int H,J,j=0,x,p,t,d,i,y,v,w,f,g,q,r,z;n++;for(x=0;x<120;
+int G){if(!l)return G;int H,J=0,j=0,x,p,t,d,i,y,v,w,f,g,q,r,z;n++;for(x=0;x<120;
 x++){p = b[x];if(!(p&s)||(x&0x88))continue;t=p&7;for(i=0;i<8;i++){d=o[t][i];if(
 !d)break;if(p==10)d*=-1;y=x+d;while(!(y&0x88)){v=y;if(t==2&&y==e)v^=16;w=b[v];if
 (w&s)break;if(e>0&&b[e]&&((y-e)<2)&&((e-y)<2))return I-m;if(t==2&&!(d&7)!=!w)
-break;if((w&7)==1)return I-m;f=c;g=e;e=-1;c&=b[x+8];c&=b[y+8];H=C[w&7];J=L(p,y)-
-L(p,x);if(t==2&&y==52)J+=100;if(t==1&&(y==2||y==6||y==114||y==118))J+=20;b[v]=0;
-b[x]=0;b[y]=p;q=-1;if(t==1&&((x-y)==2||(y-x)==2)){e=y+(y>x?-1:1);q=y>x?x+3:x-4;r
-=y>x?x+1:x-1;b[r]=b[q];b[q]=0;}z=t==2&&(y>>4)==(s==8?0:7);if(z){b[y]=(Z>0?Z:6)|s
-;H+=800;}if(t==2&&(x>>4)==(s==8?6:1)&&(y>>4)==((x>>4)^2))e=y^16;s=24-s;if(M&&!(E
-(1,0,-I,I,0,G)==10000)&&x==X&&y==Y){F=-G-H;return -1;}if(!M)j=-E(l-1,m+1,-B,-A,M
-,-G-H-J);s=24-s;c=f;e=g;b[y]=0;b[x]=p;b[v]=w;if(q>=0){b[q]=b[r];b[r]=0;}if(j>A){
-if(j>=B)return B;A=j;if(!m){V=x;W=y;}}if(t==2&&((x>>4)!=(s==8?6:1)||(y>>4)!=((
-x>>4)^3)))break;else if(t==1){if((d!=1&&d!=-1)||x!=(s==8?116:4)||((x-y)>1||(y-x)
->1)||b[x+d*2]||(d<0&&b[x-3])||!(c&((d<0?2:1)<<(s==8?0:2))))break;}if(w&(24-s))
+break;if((w&7)==1)return I-m;f=c;g=e;e=-1;c&=b[x+8];c&=b[y+8];H=C[w&7];J=28.25-(
+(i&7)-3.5)*((i&7)-3.5)-((i>>4)-3.5)*((i>>4)-3.5);if(t==2&&y==52)J+=99;b[v]=0;b[x
+]=0;b[y]=p;q=-1;if(t==1&&((x-y)==2||(y-x)==2)){J+=30;e=y+(y>x?-1:1);q=y>x?x+3:x-
+4;r=y>x?x+1:x-1;b[r]=b[q];b[q]=0;}z=t==2&&(y>>4)==(s==8?0:7);if(z){b[y]=(Z>0?Z:6
+)|s;H+=800;}if(t==2&&(x>>4)==(s==8?6:1)&&(y>>4)==((x>>4)^2))e=y^16;s=24-s;if(M&&
+!(E(1,0,-I,I,0,G)==10000)&&x==X&&y==Y){F=-G-H;return -1;}if(!M)j=-E(l-1,m+1,-B,-
+A,M,-G-H-J);s=24-s;c=f;e=g;b[y]=0;b[x]=p;b[v]=w;if(q>=0){b[q]=b[r];b[r]=0;}if(j>
+A){if(j>=B)return B;A=j;if(!m){V=x;W=y;}}if(t==2&&((x>>4)!=(s==8?6:1)||(y>>4)!=(
+(x>>4)^3)))break;else if(t==1){if((d!=1&&d!=-1)||x!=(s==8?116:4)||((x-y)>1||(y-x
+)>1)||b[x+d*2]||(d<0&&b[x-3])||!(c&((d<0?2:1)<<(s==8?0:2))))break;}if(w&(24-s))
 break;if(!(t&4)&&t!=2&&t!=1)break;y+=d;}}}return A;}int main(){signal(SIGINT,
 SIG_IGN);char h[9]="n";do{if(h[0]=='n'){s=8;e=-1;c=15;for(int i=0;i<128;i++)b[i]
 =15;int i=8;while(i--){int w[]={13,11,12,14,9,12,11,13};b[i]=(b[i+112]=w[i])+8;b
