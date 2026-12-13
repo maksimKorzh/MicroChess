@@ -2,7 +2,7 @@
 Minimalist CECP, v1 compatible chess engine
 
 # Features
- - 2220 characters source code
+ - 2187 characters source code
  - Full FIDE rules including under promotions
  - Minimal Xboard/Winboard support
 
